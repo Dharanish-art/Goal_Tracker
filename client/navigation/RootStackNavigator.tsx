@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { View, ActivityIndicator, StyleSheet } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import MainTabNavigator from "@/navigation/MainTabNavigator";
+import DrawerNavigator from "@/navigation/DrawerNavigator";
 import OnboardingScreen from "@/screens/OnboardingScreen";
 import ProfileScreen from "@/screens/ProfileScreen";
 import AddActivityScreen from "@/screens/AddActivityScreen";
@@ -63,7 +63,7 @@ export default function RootStackNavigator() {
       />
       <Stack.Screen
         name="Main"
-        component={MainTabNavigator}
+        component={DrawerNavigator}
         options={{ headerShown: false }}
       />
       <Stack.Screen

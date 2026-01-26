@@ -5,12 +5,10 @@ import {
   FlatList,
   Pressable,
   RefreshControl,
-  Image,
   ImageSourcePropType,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
-import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -43,7 +41,6 @@ export default function TrackingScreen({
 }: TrackingScreenProps) {
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
-  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const [activities, setActivities] = useState<Activity[]>([]);
@@ -105,7 +102,7 @@ export default function TrackingScreen({
         style={styles.list}
         contentContainerStyle={{
           paddingTop: headerHeight + Spacing.xl,
-          paddingBottom: tabBarHeight + Spacing["5xl"],
+          paddingBottom: insets.bottom + Spacing["5xl"],
           paddingHorizontal: Spacing.lg,
           flexGrow: 1,
         }}
@@ -152,7 +149,7 @@ const styles = StyleSheet.create({
   },
   fab: {
     position: "absolute",
-    bottom: 100,
+    bottom: 32,
     right: Spacing.lg,
     width: 56,
     height: 56,

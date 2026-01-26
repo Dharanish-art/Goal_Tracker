@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import {
   StyleSheet,
   View,
@@ -9,7 +9,6 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
-import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -41,7 +40,6 @@ import type { RootStackParamList } from "@/navigation/RootStackNavigator";
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
-  const tabBarHeight = useBottomTabBarHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -131,7 +129,7 @@ export default function HomeScreen() {
       style={styles.container}
       contentContainerStyle={{
         paddingTop: headerHeight + Spacing.xl,
-        paddingBottom: tabBarHeight + Spacing.xl,
+        paddingBottom: insets.bottom + Spacing.xl,
         paddingHorizontal: Spacing.lg,
       }}
       scrollIndicatorInsets={{ bottom: insets.bottom }}
@@ -149,7 +147,10 @@ export default function HomeScreen() {
         testID="button-open-profile"
       >
         <View style={styles.welcomeContent}>
-          <ThemedText style={styles.welcomeLabel}>Welcome back,</ThemedText>
+          <View style={styles.welcomeHeader}>
+            <Feather name="sun" size={18} color={AppColors.white + "CC"} />
+            <ThemedText style={styles.welcomeLabel}>Welcome back,</ThemedText>
+          </View>
           <ThemedText style={styles.welcomeName}>
             {profile?.nickname || profile?.username || "User"}
           </ThemedText>
@@ -230,10 +231,15 @@ const styles = StyleSheet.create({
   welcomeContent: {
     flex: 1,
   },
+  welcomeHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+    marginBottom: Spacing.xs,
+  },
   welcomeLabel: {
     fontSize: 14,
     color: AppColors.white + "CC",
-    marginBottom: Spacing.xs,
   },
   welcomeName: {
     fontSize: 22,
